@@ -5,7 +5,7 @@ const chunkErrors = new WeakSet<object>();
 
 // A page loaded before a deploy still points at the old build's chunks, which Netlify no longer serves.
 window.addEventListener('vite:preloadError', async (event) => {
-	chunkErrors.add(event.payload);
+	if (event.payload instanceof Object) chunkErrors.add(event.payload);
 	if (await updated.check()) location.reload();
 });
 
